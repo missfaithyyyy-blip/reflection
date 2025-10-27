@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Reflection Box</title>
+<style>
+  body{font-family:system-ui,Arial;margin:0;background:#f6f8fb;padding:24px;display:flex;justify-content:center}
+  .card{background:#fff;max-width:600px;width:100%;padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+  h2{margin-top:0;font-size:18px}
+  textarea{width:100%;min-height:160px;padding:10px;font-size:15px;border-radius:8px;border:1px solid #ccc;resize:vertical}
+  .actions{display:flex;justify-content:space-between;margin-top:10px}
+  button{background:#2b7cff;color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer}
+  small{color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>Reflection</h2>
+  <p><small>Write your thoughts here. Saved only on your device.</small></p>
+  <textarea id="reflectionBox" placeholder="Type your reflection..."></textarea>
+  <div class="actions">
+    <button id="saveBtn">Save</button>
+    <button id="clearBtn" style="background:#aaa">Clear</button>
+  </div>
+  <small id="status"></small>
+</div>
+
+<script>
+const box = document.getElementById('reflectionBox');
+const status = document.getElementById('status');
+const key = 'reflection_text_v1';
+
+function load(){
+  const saved = localStorage.getItem(key);
+  if(saved){box.value = saved;}
+}
+function save(){
+  localStorage.setItem(key, box.value);
+  status.textContent = 'Saved ✔ (' + new Date().toLocaleTimeString() + ')';
+}
+function clearBox(){
+  if(confirm('Clear your reflection?')){
+    localStorage.removeItem(key);
+    box.value = '';
+    status.textContent = 'Cleared';
+  }
+}
+document.getElementById('saveBtn').onclick = save;
+document.getElementById('clearBtn').onclick = clearBox;
+load();
+</script>
+</body>
+</html>
